@@ -5,6 +5,6 @@ import { BooksController } from './books.controller';
 @Module({
   controllers: [BooksController],
   providers: [BooksService],
-  exports: [BooksService], // Exporta caso outro módulo (como o Loans) precise de aceder aos livros
+  exports: [BooksService],
 })
 export class BooksModule {}

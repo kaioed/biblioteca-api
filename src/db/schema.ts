@@ -1,3 +1,4 @@
+import { relations } from 'drizzle-orm';
 import {
   pgTable,
   serial,
@@ -39,3 +40,14 @@ export const loans = pgTable('loans', {
   dueDate: timestamp('due_date').notNull(),
   returnedAt: timestamp('returned_at'),
 });
+
+export const loansRelations = relations(loans, ({ one }) => ({
+  book: one(books, {
+    fields: [loans.bookId],
+    references: [books.id],
+  }),
+  member: one(members, {
+    fields: [loans.memberId],
+    references: [members.id],
+  }),
+}));

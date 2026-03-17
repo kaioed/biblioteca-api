@@ -34,7 +34,6 @@ export class BooksService {
   }
 
   async update(id: number, updateBookDto: UpdateBookDto) {
-    // Verifica se o livro existe primeiro
     await this.findOne(id);
 
     const [updatedBook] = await this.dbService.db
@@ -47,7 +46,6 @@ export class BooksService {
   }
 
   async remove(id: number) {
-    // Verifica se o livro existe primeiro
     await this.findOne(id);
 
     await this.dbService.db.delete(books).where(eq(books.id, id));
